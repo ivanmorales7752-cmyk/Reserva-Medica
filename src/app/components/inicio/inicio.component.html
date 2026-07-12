@@ -1,1 +1,40 @@
-<p>inicio works!</p>
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        
+        <h3 class="text-center text-primary mb-4">🏥 Portal Paciente</h3>
+        
+        <!-- Enlazar el formulario de TypeScript con el HTML -->
+        <form [formGroup]="loginForm" (ngSubmit)="ingresar()">
+          
+          <!-- Campo Usuario -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Usuario</label>
+            <input type="text" class="form-control" formControlName="usuario" placeholder="Ingrese su usuario">
+            
+            <!-- error de validación -->
+            <div *ngIf="loginForm.get('usuario')?.invalid && loginForm.get('usuario')?.touched" class="text-danger mt-1 small">
+              El usuario es requerido (mín. 4 caracteres).
+            </div>
+          </div>
+
+          <!-- Campo Contraseña -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">Contraseña</label>
+            <input type="password" class="form-control" formControlName="password" placeholder="Ingrese su contraseña">
+            
+            <!-- Mensaje de error de validación -->
+            <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="text-danger mt-1 small">
+              La contraseña es requerida (mín. 6 caracteres).
+            </div>
+          </div>
+
+          <!-- Botón de Ingreso -->
+          <button type="submit" class="btn btn-primary w-100 fw-bold">Iniciar Sesión</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

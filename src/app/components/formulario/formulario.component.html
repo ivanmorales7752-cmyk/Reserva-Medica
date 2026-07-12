@@ -1,1 +1,90 @@
-<p>formulario works!</p>
+<div class="row mt-4">
+  <!-- Formulario para agendar nueva reserva -->
+  <div class="col-md-5 mb-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Agendar Nueva Reserva</h5>
+      </div>
+      <div class="card-body">
+        
+        <!-- Formulario Reactivo -->
+        <form [formGroup]="reservaForm" (ngSubmit)="guardarReserva()">
+          
+          <!-- Campo: Nombre -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Nombre del Paciente</label>
+            <input type="text" class="form-control" formControlName="nombre" placeholder="Ej: Juan Pérez">
+            <div *ngIf="reservaForm.get('nombre')?.invalid && reservaForm.get('nombre')?.touched" class="text-danger mt-1 small">
+              El nombre es obligatorio (mín. 3 caracteres).
+            </div>
+          </div>
+
+          <!-- Campo: Especialidad -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Especialidad</label>
+            <select class="form-select" formControlName="especialidad">
+              <option value="" disabled selected>Seleccione una especialidad...</option>
+              <option value="Medicina General">Medicina General</option>
+              <option value="Cardiología">Cardiología</option>
+              <option value="Pediatría">Pediatría</option>
+              <option value="Dermatología">Dermatología</option>
+            </select>
+            <div *ngIf="reservaForm.get('especialidad')?.invalid && reservaForm.get('especialidad')?.touched" class="text-danger mt-1 small">
+              Debe seleccionar una especialidad.
+            </div>
+          </div>
+
+          <!-- Campo: Fecha -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">Fecha de la Reserva</label>
+            <input type="date" class="form-control" formControlName="fecha">
+            <div *ngIf="reservaForm.get('fecha')?.invalid && reservaForm.get('fecha')?.touched" class="text-danger mt-1 small">
+              Debe indicar la fecha.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100 fw-bold">Guardar Reserva</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla de Reservas -->
+  <div class="col-md-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0">Reservas Agendadas</h5>
+      </div>
+      <div class="card-body">
+        
+        <!-- Mensaje si no hay datos guardados -->
+        <div *ngIf="reservas.length === 0" class="alert alert-info text-center">
+          No hay reservas agendadas en el sistema.
+        </div>
+
+        <!-- Tabla que lee el array del localStorage -->
+        <div class="table-responsive" *ngIf="reservas.length > 0">
+          <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Nombre</th>
+                <th>Especialidad</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Iteramos sobre el array de reservas -->
+              <tr *ngFor="let reserva of reservas">
+                <td>{{ reserva.nombre }}</td>
+                <td><span class="badge bg-primary">{{ reserva.especialidad }}</span></td>
+                <td>{{ reserva.fecha | date:'dd/MM/yyyy' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
